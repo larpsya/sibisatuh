@@ -139,7 +139,7 @@ public class Sistem {
         return this.dataPengguna.size();
     }
 
-    // Mengembalikan seluruh daftar asupan sebagai String untuk ditampilkan di TextArea GUI
+    // Mengembalikan seluruh daftar asupan sebagai String
     public String getSemuaKonsumsiTeks() {
         if (daftarKonsumsi.isEmpty()) {
             return "Belum ada data asupan yang tersimpan di sistem.";
@@ -169,6 +169,60 @@ public class Sistem {
         }
         if (sb.length() == 0) {
             return "Tidak ada asupan yang cocok dengan kata kunci: \"" + kataKunci + "\"";
+        }
+        return sb.toString();
+    }
+    
+    public String getNamaAplikasi() {
+        return this.namaAplikasi;
+    }
+
+    public void setNamaAplikasi(String namaAplikasi) {
+        this.namaAplikasi = namaAplikasi;
+    }
+
+    public boolean isIdPenggunaTerdaftar(String id) {
+        return dataPengguna.containsKey(id);
+    }
+
+    public ArrayList<KonsumsiHarian> getDaftarKonsumsi() {
+        return this.daftarKonsumsi;
+    }
+
+    public ArrayList<Pengguna> getDaftarPengguna() {
+        return new ArrayList<>(this.dataPengguna.values());
+    }
+
+    public void hapusKonsumsi(int index) {
+        if (index < 0 || index >= daftarKonsumsi.size()) {
+            throw new IndexOutOfBoundsException("Indeks asupan tidak valid.");
+        }
+        daftarKonsumsi.remove(index);
+    }
+
+    // Mengembalikan objek KonsumsiHarian
+    public KonsumsiHarian cariKonsumsiObjek(String nama) throws KonsumsiException {
+        for (KonsumsiHarian k : daftarKonsumsi) {
+            if (k.getNamaItem().equalsIgnoreCase(nama.trim())) {
+                return k;
+            }
+        }
+        throw new KonsumsiException("Asupan dengan nama '" + nama + "' tidak terdaftar di sistem.");
+    }
+
+    // Membaca isi log_konsumsi.txt ke dalam String untuk TextArea GUI
+    public String bacaLogAktivitasTeks() {
+        File fileLog = new File("log_konsumsi.txt");
+        if (!fileLog.exists()) {
+            return "Belum ada catatan pencernaan pada log_konsumsi.txt.";
+        }
+        StringBuilder sb = new StringBuilder();
+        try (Scanner mesinBaca = new Scanner(fileLog)) {
+            while (mesinBaca.hasNextLine()) {
+                sb.append(mesinBaca.nextLine()).append("\n");
+            }
+        } catch (FileNotFoundException e) {
+            return "Gagal membaca file log: " + e.getMessage();
         }
         return sb.toString();
     }

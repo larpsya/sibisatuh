@@ -2,36 +2,39 @@ package com.mycompany.sibisatuh;
 
 import java.io.FileWriter;
 import java.io.IOException;
+import java.time.LocalDate;
 
 public class AktivitasKonsumsi {
-    
+
     public static void prosesPencernaan(Pengguna user, KonsumsiHarian item) {
-        System.out.println("\n===== STRUK PENCERNAAN =====");
-        System.out.println("Pengguna : " + user.getNama() + " (" + user.getIdPengguna() + ")");
-        System.out.println("Asupan   : " + item.getNamaItem());
-        System.out.println("Kalori   : " + item.getKalori() + " kkal");
-        System.out.println("Status   : Berhasil dicatat ke dalam sistem.");
-        System.out.println("----------------------------");
-        
+        prosesPencernaanGUI(user, item, LocalDate.now());
+    }
+
+    public static String prosesPencernaanGUI(Pengguna user, KonsumsiHarian item, LocalDate tanggal) {
+        StringBuilder struk = new StringBuilder();
+        struk.append("Pengguna : ").append(user.getNama()).append(" (").append(user.getIdPengguna()).append(")\n");
+        struk.append("Asupan   : ").append(item.getNamaItem()).append("\n");
+        struk.append("Kalori   : ").append(item.getKalori()).append(" kkal\n");
+        struk.append("Tanggal  : ").append(tanggal).append("\n");
+        struk.append("Status   : Berhasil dicatat ke dalam sistem.\n");
+
         item.caraKonsumsi();
-        
         if (item instanceof DapatDisimpan) {
             ((DapatDisimpan) item).panduanPenyimpanan();
+            struk.append("Penyimpanan: Item memiliki panduan penyimpanan khusus.");
+        } else {
+            struk.append("Penyimpanan: Sebaiknya segera dikonsumsi.");
         }
-        
-        if (item instanceof DapatDinilai) {
-            ((DapatDinilai) item).beriRating(5);
-        }
-        System.out.println("============================");
 
-        // Mencatat riwayat ke log_konsumsi.txt
-        try {
-            FileWriter pipaTulis = new FileWriter("log_konsumsi.txt", true);
-            String log = "Pengguna: " + user.getNama() + " (" + user.getIdPengguna() + ") | Asupan: " + item.getNamaItem() + " (" + item.getKalori() + " kkal)\n";
+        try (FileWriter pipaTulis = new FileWriter("log_konsumsi.txt", true)) {
+            String log = "[" + tanggal + "] Pengguna: " + user.getNama()
+                    + " (" + user.getIdPengguna() + ") | Asupan: " + item.getNamaItem()
+                    + " (" + item.getKalori() + " kkal)\n";
             pipaTulis.write(log);
-            pipaTulis.close();
         } catch (IOException e) {
-            System.out.println("Peringatan: Gagal menulis log aktivitas ke file. " + e.getMessage());
+            struk.append("\n[Peringatan Log] Gagal menulis log_konsumsi.txt: ").append(e.getMessage());
         }
+
+        return struk.toString();
     }
 }
