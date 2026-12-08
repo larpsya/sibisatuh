@@ -15,12 +15,18 @@ public abstract class KonsumsiHarian implements Serializable {
         this.kalori = kalori; 
     }
 
-    public String getNamaItem() { return this.namaItem; }
-    public double getKalori() { return this.kalori; }
+    public String getNamaItem() { 
+        return this.namaItem; }
+    public double getKalori() { 
+        return this.kalori; }
 
     public void tampilkanInfo() {
         System.out.printf("Item: %-20s | Kalori: %,.1f kcal%n", this.namaItem, this.kalori);
     }
 
     public abstract void caraKonsumsi();
+    
+    public String getInfoTeks() {
+        return String.format("Item: %s | Kalori: %.1f kkal", this.namaItem, this.kalori);
+    }
 }

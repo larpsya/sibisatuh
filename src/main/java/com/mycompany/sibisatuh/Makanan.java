@@ -41,4 +41,10 @@ public class Makanan extends KonsumsiHarian implements DapatDisimpan, DapatDinil
     public void beriRating(int bintang) {
         System.out.println("-> Rating: Makanan ini mendapat " + bintang + " Bintang dari pengguna.");
     }
+    
+    @Override
+    public String getInfoTeks() {
+        return String.format("[MAKANAN] %-18s | Kalori: %6.1f kkal | Porsi : %5.1f g",
+                super.getNamaItem(), super.getKalori(), this.porsiGram);
+    }
 }

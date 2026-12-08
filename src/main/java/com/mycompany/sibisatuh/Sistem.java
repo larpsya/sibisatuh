@@ -134,4 +134,42 @@ public class Sistem {
         return daftarKonsumsi.get(index); }
     public int getJumlahKonsumsi() { 
         return daftarKonsumsi.size(); }
+    
+    public int getJumlahPengguna() {
+        return this.dataPengguna.size();
+    }
+
+    // Mengembalikan seluruh daftar asupan sebagai String untuk ditampilkan di TextArea GUI
+    public String getSemuaKonsumsiTeks() {
+        if (daftarKonsumsi.isEmpty()) {
+            return "Belum ada data asupan yang tersimpan di sistem.";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < daftarKonsumsi.size(); i++) {
+            sb.append(i + 1).append(". ")
+              .append(daftarKonsumsi.get(i).getInfoTeks())
+              .append("\n");
+        }
+        return sb.toString();
+    }
+
+    // Pencarian real-time (Live Search) untuk KeyEvent di GUI
+    public String cariKonsumsiLiveTeks(String kataKunci) {
+        if (kataKunci == null || kataKunci.trim().isEmpty()) {
+            return getSemuaKonsumsiTeks();
+        }
+        StringBuilder sb = new StringBuilder();
+        int nomor = 1;
+        for (KonsumsiHarian k : daftarKonsumsi) {
+            if (k.getNamaItem().toLowerCase().contains(kataKunci.trim().toLowerCase())) {
+                sb.append(nomor++).append(". ")
+                  .append(k.getInfoTeks())
+                  .append("\n");
+            }
+        }
+        if (sb.length() == 0) {
+            return "Tidak ada asupan yang cocok dengan kata kunci: \"" + kataKunci + "\"";
+        }
+        return sb.toString();
+    }
 }

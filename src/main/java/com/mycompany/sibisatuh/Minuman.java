@@ -36,4 +36,10 @@ public class Minuman extends KonsumsiHarian implements DapatDisimpan {
     public void panduanPenyimpanan() {
         System.out.println("-> Simpan: Simpan minuman di lemari pendingin (chiller) agar segar.");
     }
+    
+    @Override
+    public String getInfoTeks() {
+        return String.format("[MINUMAN] %-18s | Kalori: %6.1f kkal | Volume: %5.1f ml",
+                super.getNamaItem(), super.getKalori(), this.volumeMl);
+    }
 }

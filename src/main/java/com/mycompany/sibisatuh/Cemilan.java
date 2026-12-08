@@ -34,4 +34,10 @@ public class Cemilan extends KonsumsiHarian implements DapatDinilai {
     public void beriRating(int bintang) {
         System.out.println("-> Rating: Cemilan manis ini mendapat " + bintang + " Bintang.");
     }
+    
+    @Override
+    public String getInfoTeks() {
+        return String.format("[CEMILAN] %-18s | Kalori: %6.1f kkal | Gula  : %5.1f g",
+                super.getNamaItem(), super.getKalori(), this.kadarGula);
+    }
 }
