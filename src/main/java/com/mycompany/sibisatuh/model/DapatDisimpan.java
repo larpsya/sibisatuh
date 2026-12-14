@@ -1,5 +1,5 @@
-package com.mycompany.sibisatuh;
-//Interface baru [2]
+package com.mycompany.sibisatuh.model;
+
 public interface DapatDisimpan {
     void panduanPenyimpanan();
 }

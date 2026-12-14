@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="15" prefWidth="420" prefHeight="300"
+      style="-fx-background-color: #f4f6f9;"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.mycompany.sibisatuh.controller.LoginController">
+    <padding>
+        <Insets top="25" right="25" bottom="25" left="25"/>
+    </padding>
+    <Label text="SIBISATUH TRACKER"
+           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
+    <Label text="Silakan login menggunakan akun (admin / 1234)"
+           style="-fx-font-size: 12px; -fx-text-fill: #555555;"/>
+    <GridPane alignment="CENTER" hgap="10" vgap="10">
+        <Label text="Username:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="tfUsername" promptText="Masukkan username..."
+                   prefWidth="210" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="Password:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <PasswordField fx:id="pfPassword" promptText="Masukkan password..."
+                       prefWidth="210" onAction="#handleLogin"
+                       GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+    </GridPane>
+    <HBox alignment="CENTER" spacing="10">
+        <Button fx:id="btnLogin" text="Masuk" prefWidth="100" onAction="#handleLogin"
+                style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button fx:id="btnReset" text="Reset" prefWidth="100" onAction="#handleReset"
+                style="-fx-background-color: #e2e8f0; -fx-text-fill: #1e293b;"/>
+    </HBox>
+    <Label fx:id="lblInfoLogin" text="Tips: Tekan Enter untuk masuk, atau ESC untuk reset form."
+           style="-fx-font-size: 11px; -fx-text-fill: #666666;"/>
+</VBox>

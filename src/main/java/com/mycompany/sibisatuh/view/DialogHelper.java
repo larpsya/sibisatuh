@@ -1,9 +1,17 @@
-package com.mycompany.sibisatuh;
+package com.mycompany.sibisatuh.view;
 
-import java.util.*;
-import javafx.scene.control.*;
+import java.util.List;
+import java.util.Optional;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ChoiceDialog;
+import javafx.scene.control.TextInputDialog;
 
+/**
+ * Kelas utilitas pada lapisan View untuk menampilkan berbagai dialog umpan balik
+ * (Alert, Konfirmasi, Input Teks, dan Pilihan) secara terpusat.
+ */
 public class DialogHelper {
 
     // 1. Alert Umum (INFORMATION, WARNING, ERROR)

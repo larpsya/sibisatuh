@@ -1,9 +1,7 @@
-package com.mycompany.sibisatuh;
+package com.mycompany.sibisatuh.model;
 
-// Class baru (exception)
 public class KonsumsiException extends Exception {
     public KonsumsiException(String message) {
         super(message);
     }
 }
-

@@ -6,7 +6,7 @@
 <BorderPane prefWidth="980" prefHeight="660"
             xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.mycompany.sibisatuh.DashboardController">
+            fx:controller="com.mycompany.sibisatuh.controller.DashboardController">
 
     <!-- Definisi ToggleGroup untuk mengelompokkan RadioButton secara eksklusif -->
     <fx:define>
