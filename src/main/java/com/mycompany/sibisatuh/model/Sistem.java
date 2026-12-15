@@ -58,9 +58,22 @@ public class Sistem {
     public int getJumlahPengguna() { return this.dataPengguna.size(); }
     public double getTargetKaloriHarian() { return kalkulatorHarian.getTargetMaksimal(); }
     public double hitungTotalKalori() {
+        File berkasLog = new File(fileLog);
+        if (!berkasLog.exists()) {
+            return 0;
+        }
         double total = 0;
-        for (KonsumsiHarian k : daftarKonsumsi) {
-            total += k.getKalori();
+        try (Scanner mesinBaca = new Scanner(berkasLog)) {
+            while (mesinBaca.hasNextLine()) {
+                String baris = mesinBaca.nextLine();
+                int buka = baris.lastIndexOf("(");
+                int tutup = baris.lastIndexOf(" kkal)");
+                if (buka != -1 && tutup > buka) {
+                    total += Double.parseDouble(baris.substring(buka + 1, tutup));
+                }
+            }
+        } catch (Exception e) {
+            return 0;
         }
         return total;
     }

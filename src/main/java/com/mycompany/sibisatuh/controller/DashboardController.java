@@ -417,8 +417,8 @@ public class DashboardController {
 
     @FXML
     private void handleMuatLog(ActionEvent event) {
-        taLogKonsumsi.setText(sistemGizi.bacaLogAktivitasTeks());
-        lblStatusBar.setText("File log_konsumsi.txt berhasil dimuat ulang.");
+        refreshSemuaTampilan();
+        lblStatusBar.setText("File log_konsumsi.txt dan statistik kalori berhasil dimuat ulang.");
     }
 
     @FXML
