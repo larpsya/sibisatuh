@@ -482,8 +482,11 @@ public class DashboardController {
         }
 
         taLogKonsumsi.setText(sistemGizi.bacaLogAktivitasTeks());
-        lblStatistik.setText("Asupan: " + sistemGizi.getJumlahKonsumsi()
-                + " | Pengguna: " + sistemGizi.getJumlahPengguna());
+        lblStatistik.setText(String.format("Asupan: %d (%.0f / %.0f kkal) | Pengguna: %d",
+                sistemGizi.getJumlahKonsumsi(),
+                sistemGizi.hitungTotalKalori(),
+                sistemGizi.getTargetKaloriHarian(),
+                sistemGizi.getJumlahPengguna()));
     }
 
     private void muatListAsupan(String filter) {

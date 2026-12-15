@@ -56,6 +56,14 @@ public class Sistem {
 
     public int getJumlahKonsumsi() { return this.daftarKonsumsi.size(); }
     public int getJumlahPengguna() { return this.dataPengguna.size(); }
+    public double getTargetKaloriHarian() { return kalkulatorHarian.getTargetMaksimal(); }
+    public double hitungTotalKalori() {
+        double total = 0;
+        for (KonsumsiHarian k : daftarKonsumsi) {
+            total += k.getKalori();
+        }
+        return total;
+    }
     public boolean isIdPenggunaTerdaftar(String id) { return dataPengguna.containsKey(id); }
     public Pengguna getPengguna(String id) { return dataPengguna.get(id); }
 
